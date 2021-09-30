@@ -1,4 +1,5 @@
-https://github.com/you1025/python_GCP/blob/main/notebooks/02.スプレッドシートへのアクセス.ipynb
+- [gspread document](https://docs.gspread.org/en/v4.0.1/)
+- [スプレッドシートをいじる](https://github.com/you1025/python_GCP/blob/main/notebooks/02.スプレッドシートへのアクセス.ipynb)
 
 # GCP 側の前準備
 
