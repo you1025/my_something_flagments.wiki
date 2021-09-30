@@ -1,3 +1,5 @@
+https://github.com/you1025/python_GCP/blob/main/notebooks/02.スプレッドシートへのアクセス.ipynb
+
 # GCP 側の前準備
 
 ## API を有効にする
