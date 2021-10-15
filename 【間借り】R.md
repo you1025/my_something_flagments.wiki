@@ -4,7 +4,7 @@
 
 二項分布を仮定し 32/42, 27/41 の 2 パターンにおけるパラメータ `theta` およびそれらの差を推定する。
 
-```
+```R
 library(tidyverse)
 library(rstan)
 library(HDInterval)
@@ -46,7 +46,7 @@ fit <- rstan::sampling(
 )
 ```
 
-```
+```R
 fit
 #Inference for Stan model: 61a36f3e0f198d75bc1f8b3ca3bb3043.
 #4 chains, each with iter=3500; warmup=1000; thin=1; 
@@ -70,12 +70,12 @@ fit
 サンプル数に対する ESS(Effective Sample Size) の比率  
 0.1(=10%) より小さいとよろしくないらしい(https://dastatis.github.io/pdf/StanAdvent2018/bayesplot.html)
 
-```
+```R
 rstan::stan_ess(fit, c("theta1", "theta2", "diff_thetas"))$data
 ```
 
 ### 可視化
-```
+```R
 rstan::stan_ess(fit, c("theta1", "theta2", "diff_thetas"))$data %>%
   tibble::as_tibble(rownames = "parameter") %>%
 
@@ -89,7 +89,7 @@ rstan::stan_ess(fit, c("theta1", "theta2", "diff_thetas"))$data %>%
 
 ## MCMC サンプルの抽出
 
-```
+```R
 mcmc_samples <- rstan::extract(fit, c("theta1", "theta2", "diff_thetas"))
 ```
 
@@ -97,19 +97,19 @@ mcmc_samples <- rstan::extract(fit, c("theta1", "theta2", "diff_thetas"))
 
 ### 平均値
 
-```
+```R
 mu1 <- mean(mcmc_samples$theta1) # 0.7488828
 ```
 
 ### 中央値
 
-```
+```R
 med1 <- median(mcmc_samples$theta1) # 0.753199
 ```
 
 ### MAP
 
-```
+```R
 # 密度推定
 d1 <- density(mcmc_samples$theta1)
 
@@ -120,7 +120,7 @@ map1 <- d1$x[which.max(d1$y)] # 0.7702992
 
 ### 四分位数 + α
 
-```
+```R
 quantile(mcmc_samples$theta1, probs = c(0.025, 0.25, 0.5, 0.75, 0.975))
 #     2.5%       25%       50%       75%     97.5% 
 #0.6124567 0.7066960 0.7531990 0.7948876 0.8639592
@@ -128,7 +128,7 @@ quantile(mcmc_samples$theta1, probs = c(0.025, 0.25, 0.5, 0.75, 0.975))
 
 ### HDI
 
-```
+```R
 # 密度推定
 d1 <- density(mcmc_samples$theta1)
 
@@ -145,7 +145,7 @@ HDInterval::hdi(d1, credMass = 0.99)
 
 ## 集計サンプル
 
-```
+```R
 tibble::as_tibble(mcmc_samples) %>%
 
   # 代表値および HDI の算出
