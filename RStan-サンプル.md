@@ -96,13 +96,13 @@ mcmc_samples <- rstan::extract(fit, c("theta1", "theta2", "diff_thetas"))
 
 # 代表値
 
-## 平均値
+## EAP
 
 ```R
-mu1 <- mean(mcmc_samples$theta1) # 0.7488828
+eap1 <- mean(mcmc_samples$theta1) # 0.7488828
 ```
 
-## 中央値
+## MED
 
 ```R
 med1 <- median(mcmc_samples$theta1) # 0.753199
