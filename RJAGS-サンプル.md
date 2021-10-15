@@ -1,6 +1,4 @@
-# RJAGS サンプル
-
-## モデル定義ファイルの作成
+# モデル定義ファイルの作成
 
 ```R
 file_name <- "/tmp/TEMPmodel.txt"
@@ -16,7 +14,7 @@ model {
 writeLines(model_string, con = file_name)
 ```
 
-## モデルの作成
+# モデルの作成
 
 ```R
 y <- c(rep(1, 32), rep(0, 10))
@@ -34,7 +32,7 @@ jags_model <- rjags::jags.model(
 )
 ```
 
-## MCMC サンプルの生成
+# MCMC サンプルの生成
 
 ```R
 # Burn-In
@@ -63,7 +61,7 @@ summary(coda_samples)
 #0.6139 0.7095 0.7547 0.7953 0.8641
 ```
 
-### 可視化
+## 可視化
 
 ```R
 plot(coda_samples)
