@@ -1,6 +1,4 @@
-# RStan サンプル
-
-## パラメータの推定
+# パラメータの推定
 
 二項分布を仮定し 32/42, 27/41 の 2 パターンにおけるパラメータ `theta` およびそれらの差を推定する。
 
@@ -65,7 +63,7 @@ fit
 #convergence, Rhat=1).
 ```
 
-## ESS 比率
+# ESS 比率
 
 サンプル数に対する ESS(Effective Sample Size) の比率  
 0.1(=10%) より小さいとよろしくないらしい(https://dastatis.github.io/pdf/StanAdvent2018/bayesplot.html)
@@ -74,7 +72,7 @@ fit
 rstan::stan_ess(fit, c("theta1", "theta2", "diff_thetas"))$data
 ```
 
-### 可視化
+## 可視化
 ```R
 rstan::stan_ess(fit, c("theta1", "theta2", "diff_thetas"))$data %>%
   tibble::as_tibble(rownames = "parameter") %>%
@@ -87,27 +85,27 @@ rstan::stan_ess(fit, c("theta1", "theta2", "diff_thetas"))$data %>%
     scale_y_continuous(limits = c(0, 1))
 ```
 
-## MCMC サンプルの抽出
+# MCMC サンプルの抽出
 
 ```R
 mcmc_samples <- rstan::extract(fit, c("theta1", "theta2", "diff_thetas"))
 ```
 
-## 代表値
+# 代表値
 
-### 平均値
+## 平均値
 
 ```R
 mu1 <- mean(mcmc_samples$theta1) # 0.7488828
 ```
 
-### 中央値
+## 中央値
 
 ```R
 med1 <- median(mcmc_samples$theta1) # 0.753199
 ```
 
-### MAP
+## MAP
 
 ```R
 # 密度推定
@@ -116,9 +114,9 @@ d1 <- density(mcmc_samples$theta1)
 map1 <- d1$x[which.max(d1$y)] # 0.7702992
 ```
 
-## ベイズ信用区間
+# ベイズ信用区間
 
-### 四分位数 + α
+## 四分位数 + α
 
 ```R
 quantile(mcmc_samples$theta1, probs = c(0.025, 0.25, 0.5, 0.75, 0.975))
@@ -126,7 +124,7 @@ quantile(mcmc_samples$theta1, probs = c(0.025, 0.25, 0.5, 0.75, 0.975))
 #0.6124567 0.7066960 0.7531990 0.7948876 0.8639592
 ```
 
-### HDI
+## HDI
 
 ```R
 # 密度推定
@@ -143,7 +141,7 @@ HDInterval::hdi(d1, credMass = 0.99)
 # 0.5708920 0.8972801
 ```
 
-## 集計サンプル
+# 集計サンプル
 
 ```R
 tibble::as_tibble(mcmc_samples) %>%
