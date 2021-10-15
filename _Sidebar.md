@@ -1,13 +1,13 @@
 [[Home]]
 ---
 
-R
+**R**
 
 * [[RStan サンプル]]
 * [[RJAGS サンプル]]
 
 
-Python
+**Python**
 
 * [[BigQuery]]
 * [[Google Spread Sheet]]
