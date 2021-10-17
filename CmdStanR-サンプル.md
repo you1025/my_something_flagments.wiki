@@ -1,6 +1,8 @@
 - [cmdstanr](https://mc-stan.org/cmdstanr/index.html)
 - [posterior](https://mc-stan.org/posterior/index.html)
-- 参考: [Cmdstanr入門とreduce_sum()解説](https://www.slideshare.net/simizu706/cmdstanrreducesum)
+- 参考
+  - [Cmdstanr入門とreduce_sum()解説](https://www.slideshare.net/simizu706/cmdstanrreducesum)
+  - [ベイズ統計学の考え方](https://researchmap.jp/kensukeokada/published_papers/31406370)
 
 # インストール
 
@@ -152,3 +154,27 @@ fit$draws() %>% posterior::as_draws_df()
 fit$draws("theta") %>% bayesplot::mcmc_hist()
 ```
 
+# 予測分布
+
+```R
+fit$draws() %>%
+  posterior::extract_variable("theta") %>%
+
+  # 予測値を算出
+  purrr::map_int(~ rbinom(1, 10, .)) %>%
+
+  # 集計して比率を算出
+  tibble::as_tibble_col(column_name = "k") %>%
+  dplyr::count(k) %>%
+  dplyr::mutate(ratio = n / sum(n)) %>%
+
+  # 可視化
+  ggplot(aes(k, ratio)) +
+    geom_col() +
+    scale_x_continuous(breaks = 0:10, minor_breaks = NULL) +
+    scale_y_continuous(labels = purrr::partial(formattable::percent, digits = 0)) +
+    labs(
+      x = "count of True",
+      y = "probability"
+    )
+```
