@@ -110,14 +110,15 @@ fit$draws()
 
 [posterior::extract_variable](https://mc-stan.org/posterior/reference/extract_variable.html)
 
-各チェインが 1 つの配列にまとめられる。
+各チェインが 1 つの配列にまとめられる。  
+チェイン毎に取得したい場合は [extract_variable_matrix](https://mc-stan.org/posterior/reference/extract_variable_matrix.html) を使う。
 
 ```R
 fit$draws() %>% posterior::extract_variable("theta")
 # [1] 0.4551250 0.2844410 0.2899700 0.3052940 0.3598680
 ```
 
-## tibble で取得
+## tibble 形式で取得
 
 [posterior::as_draws_df](https://mc-stan.org/posterior/reference/draws_df.html)
 
@@ -147,5 +148,6 @@ fit$draws() %>% posterior::as_draws_df()
 ## ヒストグラム
 
 ```R
-あとで
+fit$draws("theta") %>% bayesplot::mcmc_hist()
 ```
+
