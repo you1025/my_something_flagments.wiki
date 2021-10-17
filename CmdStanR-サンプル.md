@@ -1,5 +1,6 @@
 - [cmdstanr](https://mc-stan.org/cmdstanr/index.html)
 - [posterior](https://mc-stan.org/posterior/index.html)
+- 参考: [Cmdstanr入門とreduce_sum()解説](https://www.slideshare.net/simizu706/cmdstanrreducesum)
 
 # インストール
 
