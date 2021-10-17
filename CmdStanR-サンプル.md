@@ -1,5 +1,7 @@
-- [cmdstanr](https://mc-stan.org/cmdstanr/index.html)
-- [posterior](https://mc-stan.org/posterior/index.html)
+- R Packages
+  - [cmdstanr](https://mc-stan.org/cmdstanr/index.html)
+  - [posterior](https://mc-stan.org/posterior/index.html)
+  - [bayesplot](https://mc-stan.org/bayesplot/index.html)
 - 参考
   - [Cmdstanr入門とreduce_sum()解説](https://www.slideshare.net/simizu706/cmdstanrreducesum)
   - [ベイズ統計学の考え方](https://researchmap.jp/kensukeokada/published_papers/31406370)
