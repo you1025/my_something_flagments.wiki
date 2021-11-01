@@ -109,7 +109,9 @@ Cloud Functions で関数を作成したプロジェクトのトップ画面で�
 
 画像
 
-これでこのファイル(Apps Script)とプロジェクトが紐付いた事になる。
+これでこのファイル(Apps Script)とプロジェクトが紐付いた事になる。  
+上記によりプロジェクトに Apps Script 用の認証情報が新たに追加されるので、この事を反映させるために Cloud Functions 関数の再ビルドが必要。  
+※紐付けを先に済ませてから関数を作成すれば 1 度で良いのかも
 
 ## マニフェストファイルの編集
 
@@ -148,7 +150,7 @@ Apps Script から Cloud Functions の関数を呼び出す。
 
 ```
 function myFunction() {
-  let url = "https://us-central1-testforspeee.cloudfunctions.net/shimatest";
+  let url = "https://us-central1-xxxxxxx.cloudfunctions.net/test-function";
 
   let id_token = ScriptApp.getIdentityToken();
   let result = UrlFetchApp.fetch(
@@ -157,8 +159,12 @@ function myFunction() {
       headers: { Authorization: `Bearer ${id_token}` }
     }
   );
+
+  Logger.log(result);
 }
 ```
+
+`> Hello World!`
 
 ---
 
