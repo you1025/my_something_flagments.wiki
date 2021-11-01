@@ -67,7 +67,8 @@ User Type を選択して「作成」を押下する。
 
 ![Python 選択](https://github.com/you1025/my_code_samples/raw/images/images/%E3%82%B3%E3%83%BC%E3%83%892.png)
 
-「デプロイ」を押下すると Cloud Functions のトップ画面に遷移するので当該関数のデプロイが完了するまで暫く待つ。
+「デプロイ」を押下すると Cloud Functions のトップ画面に遷移するので当該関数のデプロイが完了するまで暫く待つ。  
+下記のように緑色のアイコンが表示されたら完了。
 
 ![デプロイ完了](https://github.com/you1025/my_code_samples/raw/images/images/%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E5%AE%8C%E4%BA%86.png)
 
