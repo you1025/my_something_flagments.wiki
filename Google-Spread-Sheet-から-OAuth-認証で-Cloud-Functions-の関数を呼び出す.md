@@ -9,7 +9,7 @@
 User Type を選択して「作成」を押下する。  
 恐らく "外部" で良いと思う。
 
-![OAuth 同意画面](https://github.com/you1025/my_code_samples/raw/images/images/OAuth%E5%90%8C%E6%84%8F%E7%94%BB%E9%9D%A2.png)
+![OAuth 同意画面](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/OAuth%E5%90%8C%E6%84%8F%E7%94%BB%E9%9D%A2.png)
 
 ### ① OAuth 同意画面
 
@@ -19,13 +19,13 @@ User Type を選択して「作成」を押下する。
 
 「アプリ名」「ユーザーサポートメール」を適当に入力する。
 
-![アプリ名&ユーザサポートメール](https://github.com/you1025/my_code_samples/raw/images/images/%E3%82%A2%E3%83%97%E3%83%AA%E6%83%85%E5%A0%B1.png)
+![アプリ名&ユーザサポートメール](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%82%A2%E3%83%97%E3%83%AA%E6%83%85%E5%A0%B1.png)
 
 #### デベロッパーの連絡先情報
 
 「メールアドレス」を適当に入力する。  
 
-![メールアドレス](https://github.com/you1025/my_code_samples/raw/images/images/%E9%80%A3%E7%B5%A1%E5%85%88.png)
+![メールアドレス](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E9%80%A3%E7%B5%A1%E5%85%88.png)
 
 「保存して次へ」を押下。
 
@@ -53,7 +53,7 @@ User Type を選択して「作成」を押下する。
 「関数名」「リージョン」を適当に決める。  
 「認証」で "認証が必要" を選択(デフォルト)すると認証なしで関数が実行されなくなるので安全。
 
-![構成](https://github.com/you1025/my_code_samples/raw/images/images/%E6%A7%8B%E6%88%90.png)
+![構成](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E6%A7%8B%E6%88%90.png)
 
 「保存」を押下したら「次へ」ボタンがアクティブになるので「次へ」を押下する。
 
@@ -61,35 +61,36 @@ User Type を選択して「作成」を押下する。
 
 「API を有効にする」ボタンが表示されている場合は押下して Cloud Build API を有効にする。
 
-![Cloud Build API の有効化](https://github.com/you1025/my_code_samples/raw/images/images/%E3%82%B3%E3%83%BC%E3%83%891.png)
+![Cloud Build API の有効化](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%82%B3%E3%83%BC%E3%83%891.png)
 
 ランタイムは何でも良いが今回は Python3.9 を選択。
 
-![Python 選択](https://github.com/you1025/my_code_samples/raw/images/images/%E3%82%B3%E3%83%BC%E3%83%892.png)
+![Python 選択](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%82%B3%E3%83%BC%E3%83%892.png)
 
 「デプロイ」を押下すると Cloud Functions のトップ画面に遷移するので当該関数のデプロイが完了するまで暫く待つ。  
 下記のように緑色のアイコンが表示されたら完了。
 
-![デプロイ完了](https://github.com/you1025/my_code_samples/raw/images/images/%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E5%AE%8C%E4%BA%86.png)
+![デプロイ完了](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E5%AE%8C%E4%BA%86.png)
 
 
 ## 権限を追加
 
 Cloud Functions のトップ画面で対象の関数を選択し、画面上部の「権限」を押下する。
 
-![権限リンク](https://github.com/you1025/my_code_samples/raw/images/images/%E6%A8%A9%E9%99%90%E8%BF%BD%E5%8A%A0.png)
+![権限リンク](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E6%A8%A9%E9%99%90%E8%BF%BD%E5%8A%A0.png)
 
 画面の右側に権限の設定画面が表示されるので「プリンシパルを追加」を押下する。
 
-![プリンシパルを追加ボタン](https://github.com/you1025/my_code_samples/raw/images/images/%E6%A8%A9%E9%99%90%E7%94%BB%E9%9D%A2.png)
+![プリンシパルを追加ボタン](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E6%A8%A9%E9%99%90%E7%94%BB%E9%9D%A2.png)
 
 新しいプリンシパルを追加してロールに "Cloud Functions 起動元" を選択し、「保存」を押下する。
 
-![プリンシパル追加](https://github.com/you1025/my_code_samples/raw/images/images/%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B7%E3%83%91%E3%83%AB%E3%81%AE%E8%BF%BD%E5%8A%A0.png)
+![プリンシパル追加](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B7%E3%83%91%E3%83%AB%E3%81%AE%E8%BF%BD%E5%8A%A0.png)
 
 上記によりプリンシパルとして追加されたユーザにこの関数を起動する権限が付与された。  
 恐らくドメインを指定すると組織内のユーザに権限が付与されるんじゃないかと思う。
 
+---
 
 # Google Spreadsheet の設定
 
@@ -97,17 +98,17 @@ Cloud Functions のトップ画面で対象の関数を選択し、画面上部�
 
 Cloud Functions で関数を作成したプロジェクトのトップ画面で下記の場所から番号をコピーする。
 
-画像
+![プロジェクト番号](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E7%95%AA%E5%8F%B7.png)
 
 ## プロジェクトを紐付ける
 
-スプレッドシートから Apps Script 編集画面を開き 「プロジェクトの設定」 を選択して 「プロジェクトを変更」 ボタンを謳歌する。
+スプレッドシートから Apps Script 編集画面を開き 「プロジェクトの設定」 を選択して 「プロジェクトを変更」 ボタンを押下する。
 
-画像
+![プロジェクトを変更](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%A4%89%E6%9B%B4.png)
 
 紐付けたいプロジェクト番号を入力して 「プロジェクトを設定」 ボタンを押下する。
 
-画像
+![番号入力＆プロジェクトを設定](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E7%95%AA%E5%8F%B7%E3%81%AE%E5%85%A5%E5%8A%9B.png)
 
 これでこのファイル(Apps Script)とプロジェクトが紐付いた事になる。  
 上記によりプロジェクトに Apps Script 用の認証情報が新たに追加されるので、この事を反映させるために Cloud Functions 関数の再ビルドが必要。  
@@ -117,11 +118,11 @@ Cloud Functions で関数を作成したプロジェクトのトップ画面で�
 
 プロジェクトの設定画面の上部で下記のチェックボックスをオンにする。
 
-画像
+![マニフェストファイルの表示](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E8%A1%A8%E7%A4%BA.png)
 
 これによりエディタ画面に appsscript.json ファイルが表示されるようになる。
 
-画像
+![appscript.json](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/appsscript_json.png)
 
 appsscript.json ファイルに oauthScopes を追加する。
 
