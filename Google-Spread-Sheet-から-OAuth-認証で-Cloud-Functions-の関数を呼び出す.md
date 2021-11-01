@@ -93,11 +93,72 @@ Cloud Functions のトップ画面で対象の関数を選択し、画面上部�
 
 # Google Spreadsheet の設定
 
+## プロジェクト番号を取得する
+
+Cloud Functions で関数を作成したプロジェクトのトップ画面で下記の場所から番号をコピーする。
+
+画像
+
 ## プロジェクトを紐付ける
+
+スプレッドシートから Apps Script 編集画面を開き 「プロジェクトの設定」 を選択して 「プロジェクトを変更」 ボタンを謳歌する。
+
+画像
+
+紐付けたいプロジェクト番号を入力して 「プロジェクトを設定」 ボタンを押下する。
+
+画像
+
+これでこのファイル(Apps Script)とプロジェクトが紐付いた事になる。
 
 ## マニフェストファイルの編集
 
+プロジェクトの設定画面の上部で下記のチェックボックスをオンにする。
+
+画像
+
+これによりエディタ画面に appsscript.json ファイルが表示されるようになる。
+
+画像
+
+appsscript.json ファイルに oauthScopes を追加する。
+
+- https://www.googleapis.com/auth/userinfo.email: メールアドレスを表示する
+- https://www.googleapis.com/auth/userinfo.profile: 公開した個人情報を含む、個人情報を確認する
+- https://www.googleapis.com/auth/script.external_request: UrlFetchApp を利用する(らしい)
+
+```javascript
+{
+  "timeZone": "Asia/Tokyo",
+  "dependencies": {
+  },
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/userinfo.profile",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/script.external_request"
+  ]
+}
+```
+
 ## 関数の呼び出し
+
+Apps Script から Cloud Functions の関数を呼び出す。  
+
+```
+function myFunction() {
+  let url = "https://us-central1-testforspeee.cloudfunctions.net/shimatest";
+
+  let id_token = ScriptApp.getIdentityToken();
+  let result = UrlFetchApp.fetch(
+    url,
+    {
+      headers: { Authorization: `Bearer ${id_token}` }
+    }
+  );
+}
+```
 
 ---
 
