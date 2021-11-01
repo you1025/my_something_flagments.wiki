@@ -39,7 +39,19 @@ User Type を選択して「作成」を押下する。
 
 ### ④ 概要
 
-入力した内容を確認して問題が無ければ終了。
+入力した内容を確認して問題が無ければ OK。
+
+### 本番環境
+
+OAuth 同意画面のトップに表示されている公開ステータスが "テスト" になっているので 「アプリを公開」 ボタンを押下する。
+
+![アプリを公開](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E3%83%86%E3%82%B9%E3%83%88%E7%92%B0%E5%A2%83.png)
+
+ステータスが変更される。
+
+![本番環境](https://github.com/you1025/my_code_samples/raw/images/images/oauth_for_spreadsheet/%E6%9C%AC%E7%95%AA%E7%92%B0%E5%A2%83.png)
+
+"本番環境" に変更されたのを確認できたら終了。
 
 
 ## Cloud Functions
