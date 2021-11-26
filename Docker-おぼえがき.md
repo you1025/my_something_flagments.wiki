@@ -10,6 +10,8 @@
   - `$ docker pull httpd`  
   - `$ docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`
 
+***
+
 # Docker Image の起動から終了&削除まで
 
 ## Image の取得
@@ -93,3 +95,34 @@
 タグが `latest` の場合は省略可能である事に注意。
 
 `$ docker image rm httpd`
+
+***
+
+# コンテナへの操作
+
+## シェルを起動する(≒ ログインする)
+
+コンテナ内のコマンド `/bin/bash` を起動する。
+
+```
+$ docker container exec -it my-apache-app /bin/bash
+root@b2630876371b:/usr/local/apache2#
+```
+
+## コンテナ内でコマンドを実行する
+
+実際には `/bin/bash` の起動を指定しているだけなので任意のコマンドを実施した結果を取得する事も可能。
+
+```
+$ docker container exec my-apache-app ls
+bin
+build
+cgi-bin
+conf
+error
+htdocs
+icons
+include
+logs
+modules
+```
