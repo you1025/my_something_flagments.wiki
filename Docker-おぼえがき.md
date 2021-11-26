@@ -38,6 +38,32 @@
 
 `$ docker container create --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd`
 
+### mount オプションの使用
+
+ボリュームを指定する `-v` オプションは `--mount` オプションを指定するのが良さげ。  
+`-v` オプションの問題点としては下記が存在する。
+
+- バインドマウントとボリュームマウントの区別が(ほぼ)つかない
+  - バインドマウント: ホスト側のディレクトリをコンテナにマウントする
+  - ボリュームマウント: Docker Engine 上に作成した領域((データ)ボリューム)をマウントする
+- 存在しないボリュームを指定すると Docker Engine 上に新たなボリュームを作成する
+
+`--mount` オプションを用いたバインドマウントの使用例を下記に記載する。
+
+`$ docker container create --name my-apache-app -p 8080:80 --mount type=bind,src="$PWD",dst=/usr/local/apache2/htdocs/ httpd`
+
+#### Data Volume の作成
+
+`$ docker volume create [新規ボリューム名]`
+
+#### Data Volume の確認
+
+`$ docker volume ls`
+
+#### Data Volume のマウント
+
+`$ docker run -dti --name my-apache-app -p 8080:80 --mount type=volume,src=[ボリューム名],dst=/usr/local/apache2/htdocs/ httpd`
+
 ### Container の確認
 
 停止中のコンテナも含めて表示するために `--all` オプションが必要。
