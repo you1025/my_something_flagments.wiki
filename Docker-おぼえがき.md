@@ -62,7 +62,11 @@
 
 #### Data Volume のマウント
 
-`$ docker run -dti --name my-apache-app -p 8080:80 --mount type=volume,src=[ボリューム名],dst=/usr/local/apache2/htdocs/ httpd`
+`$ docker container run -dti --name my-apache-app -p 8080:80 --mount type=volume,src=[ボリューム名],dst=/usr/local/apache2/htdocs/ httpd`
+
+#### Data Volume の削除
+
+`$ docker volume rm [ボリューム名]`
 
 ### Container の確認
 
