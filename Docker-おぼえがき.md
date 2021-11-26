@@ -1,0 +1,95 @@
+# Docker Image の探索
+
+[公式サイト](https://hub.docker.com/) で探す。  
+
+## ex) apache
+
+- サイト上部の検索欄に `apache` と入力
+- 表示された一覧の最上位にある `httpd Official Image` と記載された矩形をクリックする
+- 記載された情報を参考に色々やる
+  - `$ docker pull httpd`  
+  - `$ docker run -dit --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd:2.4`
+
+# Docker Image の起動から終了&削除まで
+
+## Image の取得
+
+公式サイトで得た情報を元に image を pull する。
+
+`$ docker image pull httpd`
+
+※`image` は省略可能
+
+### Image の確認
+
+`$ docker image ls`
+
+## Container の作成
+
+この段階では起動はしていない事に注意。
+
+- --name: コンテナ名
+- --p: publish の略。ポートの対応を指定する
+  - 8080:80 = ホストの 8080 番をコンテナの 80 番に接続
+- --v: volume の略。マウントを実行する
+  - "$PWD":/usr/local/apache2/htdocs/ = ホスト側のカレントディレクトリをコンテナの /usr/local/apache2/htdocs にマウントする
+
+`$ docker container create --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd`
+
+### Container の確認
+
+停止中のコンテナも含めて表示するために `--all` オプションが必要。
+
+`$ docker container ls --all`
+
+## Container の起動
+
+上記で定義したコンテナ名(**my-apache-app**)を指定して起動する。
+
+`$ docker container start my-apache-app`
+
+※`container`は省略可能
+
+### Container の確認
+
+起動中のコンテナの一覧が表示される。
+
+`$ docker container ls`
+
+## Docker Container Run
+
+上記で実施した下記 1.〜3. をまとめて実行する。
+
+1. `$ docker image pull httpd`
+2. `$ docker container create --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd`
+3. `$ docker container start my-apache-app`
+
+`$ docker container run -dti --name my-apache-app -p 8080:80 -v "$PWD":/usr/local/apache2/htdocs/ httpd`
+
+* -d: デタッチ
+* -t: 擬似端末(pserudo-tty)の割当
+* -i: インタラクティブモード。標準入出力がコンテナに紐づく(らしい)
+
+## Container の停止
+
+コンテナ名(**my-apache-app**)を指定して停止する。
+
+`$ docker container stop my-apache-app`
+
+## Container の削除
+
+コンテナ名(**my-apache-app**)を指定して削除する。
+
+`$ docker container rm my-apache-app`
+
+この段階ではまだ image は残っている事に注意。
+
+## Image の削除
+
+タグを指定して削除する。
+
+`$ docker image rm httpd:latest`
+
+タグが `latest` の場合は省略可能である事に注意。
+
+`$ docker image rm httpd`
