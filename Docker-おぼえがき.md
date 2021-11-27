@@ -202,20 +202,196 @@ modules
 
 # Network
 
-## Network の種類
+Docker で設定できるネットワークについて記載する。
+
+## Network の種類(Driver)
+
+- bridge
+  - デフォルトのネットワーク。基本的にはこれ
+  - 自前で bridge のネットワークを作成した場合はコンテナ名で通信が可能
+- host
+  - ホスト側のポートとコンテナ側のポートを 1:1 でまっすぐつなげる
+  - ポートの入れ替えは不可(ex. 8080 -> 80)
+  - 同一ポートに複数のコンテナが紐づく事はできない
+- none
+  - ネットワークなし指定
 
 ## Network の確認
 
 ### 一覧の確認
 
+```
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+b39c3921c388   bridge    bridge    local
+cf98dfc5039b   host      host      local
+083c6aad3553   none      null      local
+```
+
 ### 詳細の確認
+
+```
+$ docker network inspect [ネットワーク名]
+```
 
 ## Network の作成
 
+`--driver` にはデフォルトで `bridge` が指定される。  
+サブネットマスク(`--subnet`)や IP のレンジ(`--ip-range`)およびゲートウェイ(`--gateway`)なども指定可能。
+
+```
+$ docker network create [ネットワーク名]
+```
 ## Network の削除
 
-## Container への Network の追加
+```
+$ docker network rm [ネットワーク名]
+```
+
+## 新規 Container への Network 指定
+
+`--network` オプションを指定する。
+
+```
+$ docker container run --network [ネットワーク名] [イメージ名]
+```
+
+## 既存 Container への Network の追加
+
+複数のネットワークを持つコンテナも実現可能。
+
+```
+$ docker network connect [ネットワーク名] [コンテナ名]
+```
 
 ## Container からの Network の削除
 
+ネットワークの削除によりネットワークを持たないコンテナも実現可能。
+
+```
+$ docker network disconnect [ネットワーク名] [コンテナ名]
+```
+
 ## コンテナ名によるアクセス
+
+同一 `bridge` ネットワーク上のコンテナ同士はコンテナ名でアクセス可能となる。  
+※デフォルトの `bridge` ネットワークの場合はコンテナ名は使えないが IP アドレスの指定でアクセスは可能
+
+## Network 関連のサンプルコード
+
+```
+# ネットワークの作成
+$ docker network create mynetwork
+
+# ネットワークを確認
+$ docker network ls
+NETWORK ID     NAME        DRIVER    SCOPE
+b39c3921c388   bridge      bridge    local
+cf98dfc5039b   host        host      local
+077f16b6b323   mynetwork   bridge    local <- これ
+083c6aad3553   none        null      local
+
+# ネットワークを指定してコンテナを作成
+$ docker container run -dti --name web01 -p 8080:80 --network mynetwork httpd
+
+# Containers に web01 の存在が確認できる
+$ docker network inspect mynetwork
+[
+    {
+        "Name": "mynetwork",
+        "Id": "cfa6aba92b8f45d20916ecfff36737b4e4dbfa0bb5aff37635dee86f97bb6679",
+        "Created": "2021-11-27T04:57:49.576032207Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.20.0.0/16",
+                    "Gateway": "172.20.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "8f4c38064a449d18382f4371bc8c8ff83bee55f992789caa37f0ac90428cd702": {
+                "Name": "web01",
+                "EndpointID": "35d119b6543afce0c32b4579bf853c9cd91bdb0803456bf1be04e0b0918aeb3f",
+                "MacAddress": "02:42:ac:14:00:02",
+                "IPv4Address": "172.20.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+    }
+]
+
+# ネットワーク(mynetwork)を指定して新たなコンテナを作成し web01 に ping を飛ばす
+$ docker container run --rm --network mynetwork centos ping -c 5 web01
+PING web01 (172.20.0.2) 56(84) bytes of data.
+64 bytes from web01.mynetwork (172.20.0.2): icmp_seq=1 ttl=64 time=0.063 ms
+64 bytes from web01.mynetwork (172.20.0.2): icmp_seq=2 ttl=64 time=0.112 ms
+64 bytes from web01.mynetwork (172.20.0.2): icmp_seq=3 ttl=64 time=0.062 ms
+64 bytes from web01.mynetwork (172.20.0.2): icmp_seq=4 ttl=64 time=0.059 ms
+64 bytes from web01.mynetwork (172.20.0.2): icmp_seq=5 ttl=64 time=0.062 ms
+--- web01 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4100ms
+rtt min/avg/max/mdev = 0.059/0.071/0.112/0.022 ms
+
+# ネットワーク mynetwork から web01 を削除
+$ docker network disconnect mynetwork web01
+
+# Containers から web01 が除去されている事を確認
+$ docker network inspect mynetwork
+[
+    {
+        "Name": "mynetwork",
+        "Id": "cfa6aba92b8f45d20916ecfff36737b4e4dbfa0bb5aff37635dee86f97bb6679",
+        "Created": "2021-11-27T04:57:49.576032207Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.20.0.0/16",
+                    "Gateway": "172.20.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {},
+        "Options": {},
+        "Labels": {}
+    }
+]
+
+# コンテナ名で ping を実施しても名前解決ができない
+$ docker container run --rm --network mynetwork centos ping -c 5 web01
+ping: web01: Name or service not known
+
+# web01 には IP アドレスも存在しない
+$ docker container inspect web01 --format {{.NetworkSettings.IPAddress}}
+
+# おかたづけ
+$ docker container stop web01
+$ docker container rm web01
+$ docker network rm mynetwork
+```
