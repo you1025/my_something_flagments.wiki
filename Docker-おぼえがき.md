@@ -31,11 +31,12 @@ $ sudo amazon-linux-extras install docker
 # 起動
 $ sudo systemctl start docker
 
-# ec2-user を docker グループに登録
-$ sudo usermod -a -G docker ec2-user
-
 # 自動起動設定
 $ sudo systemctl enable docker
+
+# ec2-user を docker グループに登録
+# 再ログインが必要
+$ sudo usermod -a -G docker ec2-user
 ```
 
 ***
