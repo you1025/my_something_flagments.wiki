@@ -395,3 +395,18 @@ $ docker container stop web01
 $ docker container rm web01
 $ docker network rm mynetwork
 ```
+
+***
+
+# Docker Compose
+
+## インストール
+
+[ドキュメント](https://docs.docker.com/compose/install/) を参考に実施。
+
+### Linux
+
+```
+$ sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+$ sudo chmod +x /usr/local/bin/docker-compose
+```
