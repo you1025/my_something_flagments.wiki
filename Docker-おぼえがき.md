@@ -1,3 +1,45 @@
+# 環境構築
+
+## Amazon Linux 2
+
+yum でインストールしようとすると `amazon-linux-extras` を使うように怒られる(2021.11.27 時点)。
+
+```
+$ sudo yum install docker
+読み込んだプラグイン:extras_suggestions, langpacks, priorities, update-motd
+パッケージ docker は利用できません。
+エラー: 何もしません
+
+
+docker is available in Amazon Linux Extra topic "docker"
+
+To use, run
+# sudo amazon-linux-extras install docker
+
+Learn more at
+https://aws.amazon.com/amazon-linux-2/faqs/#Amazon_Linux_Extras
+```
+
+`amazon-linux-extras` を使ってインストール。
+
+```
+$ sudo yum update
+
+# インストール
+$ sudo amazon-linux-extras install docker
+
+# 起動
+$ sudo systemctl start docker
+
+# ec2-user を docker グループに登録
+$ sudo usermod -a -G docker ec2-user
+
+# 自動起動設定
+$ sudo systemctl enable docker
+```
+
+***
+
 # Docker Image の探索
 
 [公式サイト](https://hub.docker.com/) で探す。  
