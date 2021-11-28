@@ -422,10 +422,11 @@ $ mkdir ~/docker_compose_practice
 $ cd docker_compose_practice
 ```
 
+参考: [公式ドキュメント](https://docs.docker.com/compose/compose-file/)
+
 ```YAML
 # docker-compose.yml
-
-version: "3"
+version: "3.8"
 
 services:
 
@@ -434,7 +435,9 @@ services:
     networks:
       - docker_compose_practice_net
     volumes:
-      - docker_compose_practice_db_volume:/var/lib/mysql
+      - type: volume
+        source: docker_compose_practice_db_volume
+        target: /var/lib/mysql
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: myrootpassword
@@ -449,7 +452,9 @@ services:
     networks:
       - docker_compose_practice_net
     volumes:
-      - docker_compose_practice_app_volume:/var/www/html
+      - type: volume
+        source: docker_compose_practice_app_volume
+        target: /var/www/html
     ports:
       - 8080:80
     restart: always
