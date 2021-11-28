@@ -400,6 +400,8 @@ $ docker network rm mynetwork
 
 # Docker Compose
 
+複数コンテナをまとめて作成・起動する。
+
 ## インストール
 
 [ドキュメント](https://docs.docker.com/compose/install/) を参考に実施。
@@ -410,3 +412,151 @@ $ docker network rm mynetwork
 $ sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 $ sudo chmod +x /usr/local/bin/docker-compose
 ```
+
+## docker-compose.yml
+
+ディレクトリを作成しその中に設定用の YAML ファイルを作成する。
+
+```
+$ mkdir ~/docker_compose_practice
+$ cd docker_compose_practice
+```
+
+```YAML
+# docker-compose.yml
+
+version: "3"
+
+services:
+
+  wordpress-db:
+    image: mysql:5.7
+    networks:
+      - docker_compose_practice_net
+    volumes:
+      - docker_compose_practice_db_volume:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: myrootpassword
+      MYSQL_DATABASE: wordpressdb
+      MYSQL_USER: wordpressuser
+      MYSQL_PASSWORD: wordpresspass
+
+  wordpress-app:
+    depends_on:
+      - wordpress-db
+    image: wordpress
+    networks:
+      - docker_compose_practice_net
+    volumes:
+      - docker_compose_practice_app_volume:/var/www/html
+    ports:
+      - 8080:80
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: wordpress-db
+      WORDPRESS_DB_NAME: wordpressdb
+      WORDPRESS_DB_USER: wordpressuser
+      WORDPRESS_DB_PASSWORD: wordpresspass
+
+networks:
+  docker_compose_practice_net:
+
+volumes:
+  docker_compose_practice_db_volume:
+  docker_compose_practice_app_volume:
+```
+
+## 起動
+
+デタッチモードで起動するための `-d` オプションを付けて起動する
+
+```
+$ docker-compose up -d
+Creating network "docker_compose_practice_docker_compose_practice_net" with the default driver
+Creating volume "docker_compose_practice_docker_compose_practice_db_volume" with default driver
+Creating volume "docker_compose_practice_docker_compose_practice_app_volume" with default driver
+Creating docker_compose_practice_wordpress-db_1 ... done
+Creating docker_compose_practice_wordpress-app_1 ... done
+```
+
+## コンテナの確認
+
+`docker-compose` でのコンテナの確認。
+
+```
+$ docker-compose ps
+                 Name                                Command               State                  Ports
+-----------------------------------------------------------------------------------------------------------------------
+docker_compose_practice_wordpress-app_1   docker-entrypoint.sh apach ...   Up      0.0.0.0:8080->80/tcp,:::8080->80/tcp
+docker_compose_practice_wordpress-db_1    docker-entrypoint.sh mysqld      Up      3306/tcp, 33060/tcp
+```
+
+従来の `docker` コマンドでも可能。
+
+```
+$ docker container ls
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                                   NAMES
+d8314ea0db8c   wordpress   "docker-entrypoint.s…"   4 minutes ago   Up 4 minutes   0.0.0.0:8080->80/tcp, :::8080->80/tcp   docker_compose_practice_wordpress-app_1
+ca1c3aa1d52f   mysql:5.7   "docker-entrypoint.s…"   4 minutes ago   Up 4 minutes   3306/tcp, 33060/tcp                     docker_compose_practice_wordpress-db_1
+```
+
+### コンテナ名の命名規則
+
+- `[ディレクトリ名]_[docker-compose.yml で指定したサービス名]_[1始まりの連番]`
+  - ex. `docker_compose_practice`\_`wordpress-db`\_`1`
+
+## Network の確認
+
+```
+$ docker network ls
+NETWORK ID     NAME                                                  DRIVER    SCOPE
+1394ce8fe88e   bridge                                                bridge    local
+89d8ff2496f2   docker_compose_practice_docker_compose_practice_net   bridge    local
+cf98dfc5039b   host                                                  host      local
+083c6aad3553   none                                                  null      local
+```
+
+## Volume の確認
+
+```
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     docker_compose_practice_docker_compose_practice_app_volume
+local     docker_compose_practice_docker_compose_practice_db_volume
+```
+
+## Container の停止
+
+コンテナの停止と削除が同時に行われる。
+
+```
+$ docker-compose down
+Stopping docker_compose_practice_wordpress-app_1 ... done
+Stopping docker_compose_practice_wordpress-db_1  ... done
+Removing docker_compose_practice_wordpress-app_1 ... done
+Removing docker_compose_practice_wordpress-db_1  ... done
+Removing network docker_compose_practice_docker_compose_practice_net
+```
+
+上記のメッセージで Volume 　の削除が行われていない事に注意。  
+再稼働する時にもデータが引き継がれる事を意図しており基本的に上記の挙動は妥当。
+
+### Volume も同時に削除
+
+メッセージの最後の 2 行で Volume も削除されている事が分かる。
+
+```
+$ docker-compose down --volumes
+Stopping docker_compose_practice_wordpress-app_1 ... done
+Stopping docker_compose_practice_wordpress-db_1  ... done
+Removing docker_compose_practice_wordpress-app_1 ... done
+Removing docker_compose_practice_wordpress-db_1  ... done
+Removing network docker_compose_practice_docker_compose_practice_net
+Removing volume docker_compose_practice_docker_compose_practice_db_volume
+Removing volume docker_compose_practice_docker_compose_practice_app_volume
+```
+
+## 思うこと
+
+`docker-compose` コマンドを用いて `docker` コマンドと同様の機能を満たせる(etc. `exec`)が、用途の切り分けのために `docker-compose` は環境の起動と終了のみを担当させるのが良いのではないかと思うよ。
