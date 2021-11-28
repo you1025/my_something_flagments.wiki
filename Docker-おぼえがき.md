@@ -565,3 +565,68 @@ Removing volume docker_compose_practice_docker_compose_practice_app_volume
 ## 思うこと
 
 `docker-compose` コマンドを用いて `docker` コマンドと同様の機能を満たせる(etc. `exec`)が、用途の切り分けのために `docker-compose` は環境の起動と終了のみを担当させるのが良いのではないかと思うよ。
+
+
+***
+
+
+# Dockerfile
+
+自分でイメージを作成する時に使う。  
+仕事で Cloud Run を使う時に必要になった。
+
+## Dockerfile の作成
+
+ディレクトリを作成しその中で作業を行う。
+
+```
+# 作業用ディレクトリへの移動
+$ mkdir workdir
+$ cd workdir
+```
+
+初期表示用のファイルを作成。
+
+```
+# index.html
+<html>
+<body>
+  <p>Hello, Docker!</p>
+</body>
+</html>
+```
+
+Dockerfile を作成する。  
+やっている事は Apache イメージを元に index.html をドキュメントルートへコピーするだけ。
+
+```
+# Dockerfile
+FROM httpd
+COPY ./index.html /usr/local/apache2/htdocs/
+```
+
+## イメージのビルド
+
+カレントディレクトリの Dockerfile を元にイメージを生成。
+
+```
+$ docker image build -t myhttpd .
+```
+
+## ビルドしたイメージの確認
+
+```
+# イメージが作成されている事を確認
+$ docker image ls
+REPOSITORY   TAG       IMAGE ID       CREATED          SIZE
+myhttpd      latest    034f028fd2f2   44 seconds ago   143MB
+
+# 事前に作成した index.html が反映されている事を確認
+$ docker container run -dti --name web -p 8080:80 myhttpd
+$ curl localhost:8080
+<html>
+<body>
+  <p>Hello, Docker!</p>
+</body>
+</html>
+```
