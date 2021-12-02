@@ -270,4 +270,108 @@ heavy task has done.
 heavy task has done.
 ```
 
-# Cloud Run へのデプロイ
+# Cloud Run での API 作成例
+
+https://cloud.google.com/run/docs/quickstarts/build-and-deploy
+
+## ビルド用のソースコード
+
+ソースコード用のディレクトリとして `src` を作成。名前は何でも良い。
+
+```
+$ mkdir src
+```
+
+`src` 以下に下記 4 ファイルを作成
+
+- requirements.txt
+- main.py
+- Dockerfile
+- .dockerignore
+
+### requirements.txt
+
+```
+fastapi
+uvicorn
+```
+
+### main.py
+
+```Python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/hello")
+def hello():
+    return { "message": "Hello, World!" }
+```
+
+### Dockerfile
+
+```Dockerfile
+# Use the official lightweight Python image.
+# https://hub.docker.com/_/python
+FROM python:3.9-slim
+
+# Allow statements and log messages to immediately appear in the Knative logs
+ENV PYTHONUNBUFFERED True
+
+# Copy local code to the container image.
+ENV APP_HOME /app
+WORKDIR $APP_HOME
+COPY . ./
+
+# Install production dependencies.
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Run the web service on container startup.
+ENV PORT 8080
+CMD exec uvicorn --host 0.0.0.0 --port $PORT main:app
+```
+
+### .dockerignore
+
+```
+Dockerfile
+README.md
+*.pyc
+*.pyo
+*.pyd
+__pycache__
+.pytest_cache
+```
+
+## Docker Image の作成
+
+`src` ディレクトリを指定して Cloud Build でイメージを作成する。
+
+- `[PROJECT-ID]` には GCP のプロジェクト ID を指定する
+- `[IMAGE-NAME]` は(恐らく対象プロジェクト内で一意であれば)何でも良いはずなので適当な名前(ex. helloworld)を付ける
+
+```Shell
+$ gcloud builds submit ./src --tag gcr.io/[PROJECT-ID]/[IMAGE-NAME]
+```
+
+## Cloud Run へのデプロイ
+
+上記で作成したイメージを用いて Cloud Run 上にコンテナを追加する。
+
+- `[サービス名]` に指定した名前で API 呼び出しの URL が決まる(適当で良い。今回は `helloservice` とする)
+- `--image` には上記ビルドで指定した `--tag` の値を指定する
+
+リージョンと未認証での呼び出しを聞かれるので適当に回答する。
+
+```Shell
+$ gcloud run deploy [サービス名] --image gcr.io/[PROJECT-ID]/[IMAGE-NAME]
+```
+
+## API の呼び出し
+
+URL の `helloservice` がデプロイ時に指定したサービス名となっている。
+
+```Shell
+$ curl https://helloservice-qxtt2lxm3x-an.a.run.app/hello
+{"message":"Hello, World!"}
+```
