@@ -219,4 +219,55 @@ $ curl -X POST -H "Content-Type: application/json" --data '{"message": ""}' loca
 
 # バックグラウンド処理
 
+API として呼び出される関数の引数に `FastAPI::BackgroundTasks` のインスタンスを含め、
+実行したいバックグラウンド処理を記載した関数を `add_task` で追加する。
+
+```Python
+# main.py
+import time
+from fastapi import FastAPI, BackgroundTasks
+
+app = FastAPI()
+
+def heavy_task(message):
+    print("start heavy task.")
+    time.sleep(10)
+    with open("./messages.txt", mode="a") as f:
+        f.write(f"message: {message}\n")
+    print("heavy task has done.")
+
+@app.post("/kick_heavy_process")
+async def receive_heavy_process(background_tasks: BackgroundTasks):
+    background_tasks.add_task(heavy_task, message="がんばれ")
+    return { "message": "receive your heavy task." }
+```
+
+API を呼び出すと即座にタスク受け入れのメッセージが返却され、約 10 秒後にカレントディレクトリの `messages.txt` にメッセージが追加される。
+
+```Shell
+$ curl -X POST localhost:8000/kick_heavy_process
+```
+
+複数回の同時呼び出しでも即座に受け入れメッセージが返却される。
+
+```Shell
+$ curl -X POST localhost:8000/kick_heavy_process; curl -X POST localhost:8000/kick_heavy_process; curl -X POST localhost:8000/kick_heavy_process
+{"message":"receive your heavy task."}{"message":"receive your heavy task."}{"message":"receive your heavy task."}
+```
+
+`uvicorn` のログ。  
+まず 3 回呼び出しを受け入れてその後に順次処理を実行している事が分かる。
+
+```
+INFO:     127.0.0.1:56506 - "POST /kick_heavy_process HTTP/1.1" 200 OK
+start heavy task.
+INFO:     127.0.0.1:56508 - "POST /kick_heavy_process HTTP/1.1" 200 OK
+start heavy task.
+INFO:     127.0.0.1:56510 - "POST /kick_heavy_process HTTP/1.1" 200 OK
+start heavy task.
+heavy task has done.
+heavy task has done.
+heavy task has done.
+```
+
 # Cloud Run へのデプロイ
