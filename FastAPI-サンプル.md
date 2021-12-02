@@ -5,6 +5,8 @@
 
 # アプリケーションの実行
 
+参考: [最初のステップ](https://fastapi.tiangolo.com/ja/tutorial/first-steps/)
+
 ## main.app
 
 下記を参考に GET メソッドを受け取る `main.py` を作成する。  
@@ -50,6 +52,8 @@ $ curl -X GET localhost:8000/hello
 
 ## パスパラメータ
 
+参考: [パスパラメータ](https://fastapi.tiangolo.com/ja/tutorial/path-params/)
+
 URL の一部をパラメータとして取得する。
 
 ```Python
@@ -78,6 +82,8 @@ $ curl localhost:8000/hello/
 ```
 
 ## クエリパラメータ
+
+参考: [クエリパラメータ](https://fastapi.tiangolo.com/ja/tutorial/query-params/)
 
 パスパラメータでない引数は自動的にクエリパラメータとして解釈される。
 
@@ -133,38 +139,11 @@ $ curl "http://localhost:8000/hello"
 
 ## リクエストボディ
 
-下記に記載するように `FastAPI::Body` と `Pydantic::BaseModel` を用いた 2 通りの方法が存在する。
+参考: [リクエストボディ](https://fastapi.tiangolo.com/ja/tutorial/body/)
+
+下記に記載するように `Pydantic::BaseModel` と `FastAPI::Body` を用いた 2 通りの方法が存在する。
 
 `@app.post` により POST メソッドを指定している事に注意。
-
-### FastAPI::Body
-
-リクエストボディに特定の型を指定しない。
-
-```Python
-# main.py
-from fastapi import FastAPI, Body
-
-app = FastAPI()
-
-@app.post("/send")
-def receive(body: dict = Body(...)):
-    return body["message"]
-```
-
-```Shell
-$ curl -X POST -H "Content-Type: application/json" --data '{"message": "Hello, World!"}' localhost:8000/send
-"Hello, World!"
-```
-
-#### データ未送信の場合
-
-おこられる。
-
-```Shell
-$ curl -X POST -H "Content-Type: application/json" localhost:8000/send
-{"detail":[{"loc":["body"],"msg":"field required","type":"value_error.missing"}]
-```
 
 ### Pydantic::BaseModel
 
@@ -193,6 +172,8 @@ $ curl -X POST -H "Content-Type: application/json" --data '{"message": "Hello, W
 
 #### Field による制約の付与
 
+参考: [Body - Fields](https://fastapi.tiangolo.com/tutorial/body-fields/)
+
 `pydantic::Field` を用いてリクエストボディの項目ごとに制約を追加する事ができる。  
 下記は `Data::message` 項目に最小文字数の制約を追加し、空文字の送付を弾いている。
 
@@ -217,7 +198,40 @@ $ curl -X POST -H "Content-Type: application/json" --data '{"message": ""}' loca
 {"detail":[{"loc":["body","message"],"msg":"ensure this value has at least 1 characters","type":"value_error.any_str.min_length","ctx":{"limit_value":1}}]}
 ```
 
+### FastAPI::Body
+
+参考: [Body - Multiple Parameters](https://fastapi.tiangolo.com/tutorial/body-multiple-params/)
+
+リクエストボディに特定の型を指定しない。
+
+```Python
+# main.py
+from fastapi import FastAPI, Body
+
+app = FastAPI()
+
+@app.post("/send")
+def receive(body: dict = Body(...)):
+    return body["message"]
+```
+
+```Shell
+$ curl -X POST -H "Content-Type: application/json" --data '{"message": "Hello, World!"}' localhost:8000/send
+"Hello, World!"
+```
+
+#### データ未送信の場合
+
+おこられる。
+
+```Shell
+$ curl -X POST -H "Content-Type: application/json" localhost:8000/send
+{"detail":[{"loc":["body"],"msg":"field required","type":"value_error.missing"}]
+```
+
 # バックグラウンド処理
+
+参考: [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)
 
 API として呼び出される関数の引数に `FastAPI::BackgroundTasks` のインスタンスを含め、
 実行したいバックグラウンド処理を記載した関数を `add_task` で追加する。
@@ -272,7 +286,7 @@ heavy task has done.
 
 # Cloud Run での API 作成例
 
-https://cloud.google.com/run/docs/quickstarts/build-and-deploy
+参考: [クイックスタート: ビルドとデプロイ](https://cloud.google.com/run/docs/quickstarts/build-and-deploy)
 
 ## ビルド用のソースコード
 
@@ -354,6 +368,8 @@ __pycache__
 $ gcloud builds submit ./src --tag gcr.io/[PROJECT-ID]/[IMAGE-NAME]
 ```
 
+詳細なオプションは [gcloud builds submit](https://cloud.google.com/sdk/gcloud/reference/builds/submit) を参照。
+
 ## Cloud Run へのデプロイ
 
 上記で作成したイメージを用いて Cloud Run 上にコンテナを追加する。
@@ -366,6 +382,8 @@ $ gcloud builds submit ./src --tag gcr.io/[PROJECT-ID]/[IMAGE-NAME]
 ```Shell
 $ gcloud run deploy [サービス名] --image gcr.io/[PROJECT-ID]/[IMAGE-NAME]
 ```
+
+詳細なオプションは [gcloud run deploy](https://cloud.google.com/sdk/gcloud/reference/run/deploy) を参照。
 
 ## API の呼び出し
 
