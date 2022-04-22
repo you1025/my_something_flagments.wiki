@@ -4,13 +4,8 @@
 で一連の処理を定義・実行するための
 [Pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html)
 の使い方と簡単な例を記載する。  
-また scikit-learn に準拠した自作の処理を作成し Pipeline として用いるための方法についても触れる。
+また scikit-learn に準拠した自作の処理を作成し Pipeline に追加して用いるための方法についても触れる。
 
-## 参考
-
-- [Pythonではじめる機械学習 ――scikit-learnで学ぶ特徴量エンジニアリングと機械学習の基礎](https://www.oreilly.co.jp/books/9784873117980/)
-- [sklearnのpipelineに自分で定義した関数を流し込む](https://qiita.com/kazetof/items/fcfabfc3d737a8ff8668)
-- [sklearn準拠モデルの作り方](https://qiita.com/roronya/items/fdf35d4f69ea62e1dd91)
 
 # データの準備
 
@@ -144,6 +139,7 @@ pipe.predict(x_test)
 #        1, 1, 1, 1])
 ```
 
+
 # GridSearchCV との組み合わせ
 
 前述したように Pipeline は scikit-learn の Estimator として利用できるので
@@ -236,4 +232,136 @@ grid.best_params_
 #  'scaler': MinMaxScaler()}
 ```
 
-# 自作 Pipeline クラスの作成
+
+# Pipeline で使える自作 Estimator の作成
+
+[sklearn.base.BaseEstimator](https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html)
+と
+[Base classes](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.base)
+に含まれるクラス(MixIn)を継承させる事で自作の処理を作成可能。
+
+## 例1: 交互作用特徴量の追加
+
+総当り四則演算による特徴量を追加する処理クラス。
+
+```python
+from sklearn.base import BaseEstimator, TransformerMixin
+import featuretools as ft
+
+class FourArithmeticOperationFeatures(BaseEstimator, TransformerMixin):
+    def fit(self, x, y=None):
+        return self
+
+    def transform(self, x):
+        x_copy = x.copy()
+
+        # index 指定用のダミー項目を追加
+        DUMMY_ID_NAME = "dummy_id"
+        x_copy.insert(0, DUMMY_ID_NAME, range(x_copy.shape[0]))
+
+        # 特徴量の追加
+        es = ft.EntitySet(id="transformer")
+        es.entity_from_dataframe(
+            entity_id="x",
+            dataframe=x_copy,
+            index=DUMMY_ID_NAME
+        )
+        feature_matrix, _ = ft.dfs(
+            entityset=es,
+            target_entity="x",
+            trans_primitives=["add_numeric", "subtract_numeric", "multiply_numeric", "divide_numeric"], # 四則演算ぜんぶ乗せ
+            agg_primitives=[],
+            max_depth=1
+        )
+
+        # index をオリジナルのものに変更
+        feature_matrix.index = x.index
+
+        return feature_matrix
+```
+
+変換の実施により 2205 列の DataFrame が得られる。  
+
+2205 列となる理由は下記。
+
+1. 30 列から 2 列を選択する組み合わせが 30 * 29 / 2 = 435 個
+2. 足し算, 引き算, 掛け算, 割り算x2(x/y と y/x の 2 パターン) により 5 つの演算
+3. 上記 1. 2. により 2205 = 435 * 5 + 30(オリジナルの列数)
+
+```python
+faof = FourArithmeticOperationFeatures()
+faof.fit_transform(x_train)
+# 2205 列 の DataFrame が得られる
+```
+
+## 例2: LightGBM の重要度による特徴量選択
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.base import BaseEstimator
+from sklearn.feature_selection import SelectorMixin
+from sklearn.utils.validation import check_is_fitted
+import lightgbm as lgb
+
+class LgbmImportanceSelector(BaseEstimator, SelectorMixin):
+    def __init__(self, importance_threshold, classifier=None):
+        self.classifier = classifier
+        self.importance_threshold = importance_threshold
+
+    def fit(self, x, y):
+        clf = self.classifier if self.classifier is not None else lgb.LGBMClassifier(objective="binary")
+        clf.fit(x, y)
+
+        # 元データの項目数
+        self.n_features_ = x.shape[1]
+
+        # 重要度が閾値以上となる項目の ID 一覧
+        self.selected_indexes_ = pd.DataFrame(clf.feature_importances_, columns=["importance"]) \
+                                    .sort_values(by="importance", ascending=False) \
+                                    .query(f"importance >= {self.importance_threshold}") \
+                                    .index \
+                                    .values
+
+        return self
+
+    # DataFrame を返すように書き換え
+    def transform(self, x):
+        x_arr = super().transform(x)
+        return pd.DataFrame(x_arr, columns=x.columns[self.selected_indexes_], index=x.index)
+
+    def _get_support_mask(self):
+        check_is_fitted(self, "selected_indexes_")
+
+        # 選択された項目の ID に合致する箇所だけ True となる配列を mask として生成
+        mask = np.array([ (column_index in self.selected_indexes_) for column_index in range(self.n_features_) ])
+
+        return mask
+```
+
+特徴量の選択をして LightGBM でモデル作成。
+
+```python
+from sklearn.pipeline import Pipeline
+from sklearn.metrics import log_loss
+
+pipe = Pipeline(steps=[
+    ("feature_selection", LgbmImportanceSelector(importance_threshold=5)),
+    ("classifier", lgb.LGBMClassifier(objective="binary"))
+])
+pipe.fit(x_train, y_train)
+y_pred = pipe.predict(x_test)
+
+logloss = log_loss(y_test, y_pred)
+print(f"logloss: {logloss:.3f}")
+# logloss: 1.515
+```
+
+# 参考
+
+- [Pythonではじめる機械学習 ――scikit-learnで学ぶ特徴量エンジニアリングと機械学習の基礎](https://www.oreilly.co.jp/books/9784873117980/)
+- [sklearnのpipelineに自分で定義した関数を流し込む](https://qiita.com/kazetof/items/fcfabfc3d737a8ff8668)
+- [sklearn準拠モデルの作り方](https://qiita.com/roronya/items/fdf35d4f69ea62e1dd91)
+- [featuretoolsの使い方メモ](https://qiita.com/studio_haneya/items/6b5204899ea61366d494)
+- [Python: featuretools ではじめる総当り特徴量エンジニアリング](https://blog.amedama.jp/entry/featuretools-brute-force-feature-engineering)
+- [scikit-learn準拠 特徴量削減器の作り方](https://materialsinformaticsbeginner.blogspot.com/2021/01/scikit-learn-compliant-feature-selector.html)
