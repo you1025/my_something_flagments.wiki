@@ -15,6 +15,7 @@
 * [[Google Spread Sheet]]
 * [[転移学習おためしコード]]
 * [[Kmeans を特徴量として予測モデルに組み込む]]
+* [[Scikit Learn の Pipeline 周りまとめ]]
 
 ---
 
