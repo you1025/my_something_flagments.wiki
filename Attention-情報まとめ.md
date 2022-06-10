@@ -1,6 +1,7 @@
 # 書籍
 
 - [ゼロから作るDeep Learning ❷ ――自然言語処理編 (8 章)](https://www.oreilly.co.jp/books/9784873118369/)
+- [機械学習・深層学習による自然言語処理入門 (11-5)](https://book.mynavi.jp/ec/products/detail/id=113274)
 
 # Attention Branch Network
 
@@ -15,4 +16,4 @@
 
 ## 実装
 
-- [MPRGDeepLearningLectureNotebook(中級編1)](https://github.com/machine-perception-robotics-group/MPRGDeepLearningLectureNotebook)
+- [MPRGDeepLearningLectureNotebook (中級編1)](https://github.com/machine-perception-robotics-group/MPRGDeepLearningLectureNotebook)
