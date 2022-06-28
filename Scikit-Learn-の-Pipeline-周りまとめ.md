@@ -144,13 +144,13 @@ pipe.predict(x_test)
 
 前述したように Pipeline は scikit-learn の Estimator として利用できるので
 [GridSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html)
-と組み合わせる事が出来る。  
+と組み合わせる事が可能。  
 また Cross Validation の各 Validation 毎に一連の処理を実行する事でリークの解消にもつながる。
 
 ## パラメータチューニング
 
 SVM のハイパーパラメータ gamma をグリッドサーチで探索する。  
-param_grid で指定するキーは処理名とパラメータ名の間をハイフン 2 つでつないで `[処理名]__[パラメータ名]` とする事に注意。
+param_grid で指定するキーは処理名とパラメータ名の間をアンダースコア 2 つでつないで `[処理名]__[パラメータ名]` とする事に注意。
 
 ```python
 from sklearn.pipeline import Pipeline
