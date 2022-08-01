@@ -255,7 +255,7 @@ def calc_evaluations(x_data, y_data, net, criterion, device):
 ミニバッチ毎のロスの総和を算出。  
 
 ```python
-def calc_minibatch_loss(outputs, labels):
+def calc_minibatch_loss(outputs, labels, criterion):
     # データ全体のロスの総和を算出
     loss = None
     for output, label in zip(outputs, labels):
@@ -270,6 +270,11 @@ def calc_minibatch_loss(outputs, labels):
 ## 学習の実行
 
 ```python
+from time import time
+from torch.nn import CrossEntropyLoss
+from torch.nn.utils.rnn import pad_sequence
+from torch.optim import SGD
+
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
 train_dataset = MyDataset(x_train, y_train)
@@ -279,7 +284,10 @@ BATCH_SIZE = 32
 train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=my_collate_fn)
 valid_loader = DataLoader(valid_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=my_collate_fn)
 
-net = MyLSTM(vocabulary_size=len(dic)+1, label_size=len(labels), hidden_state_size=100)
+LAYER_SIZE = 1
+BIDIRECTIONAL = False
+DROPOUT = 0.5
+net = MyLSTM(vocabulary_size=len(dic)+1, label_size=len(labels), hidden_state_size=100, layer_size=LAYER_SIZE, bidirectional=BIDIRECTIONAL, dropout=DROPOUT)
 net.to(device)
 
 optimizer = SGD(net.parameters(), lr=0.01)
@@ -305,7 +313,7 @@ for epoch in range(num_epochs):
         outputs = net(x)
 
         # ミニバッチにおけるロスの総和を算出
-        loss = calc_minibatch_loss(outputs, y)
+        loss = calc_minibatch_loss(outputs, y, criterion)
         # 平均ロスを算出
         avg_loss = loss.item() / outputs.size(dim=0)
         avg_losses.append(avg_loss)
