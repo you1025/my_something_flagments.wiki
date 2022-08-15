@@ -277,17 +277,27 @@ from torch.optim import SGD
 
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
+# Dataset
 train_dataset = MyDataset(x_train, y_train)
 valid_dataset = MyDataset(x_valid, y_valid)
 
+# DataLoader
 BATCH_SIZE = 32
 train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=my_collate_fn)
 valid_loader = DataLoader(valid_dataset, batch_size=BATCH_SIZE, shuffle=True, collate_fn=my_collate_fn)
 
+# model 定義
 LAYER_SIZE = 1
 BIDIRECTIONAL = False
 DROPOUT = 0.5
-net = MyLSTM(vocabulary_size=len(dic)+1, label_size=len(labels), hidden_state_size=100, layer_size=LAYER_SIZE, bidirectional=BIDIRECTIONAL, dropout=DROPOUT)
+net = MyLSTM(
+    vocabulary_size=len(dic)+1,
+    label_size=len(labels),
+    hidden_state_size=100,
+    layer_size=LAYER_SIZE,
+    bidirectional=BIDIRECTIONAL,
+    dropout=DROPOUT
+)
 net.to(device)
 
 optimizer = SGD(net.parameters(), lr=0.01)
@@ -337,6 +347,7 @@ for epoch in range(num_epochs):
 
         iteration += 1
 
+    # ロスの算出
     train_loss, train_accuracy = calc_evaluations(x_train, y_train, net, criterion, device)
     test_loss,  test_accuracy  = calc_evaluations(x_valid, y_valid, net, criterion, device)
     print(f"epoch: {epoch+1:2d}, train_loss: {train_loss:.3f}, train_accuracy: {train_accuracy:.3f}, test_loss: {test_loss:.3f}, test_accuracy: {test_accuracy:.3f}")
