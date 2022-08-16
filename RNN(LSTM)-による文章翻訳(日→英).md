@@ -8,7 +8,7 @@ LSTM を用いて文章翻訳(日→英)を試してみる。
 データが格納されたリポジトリを clone する。
 
 ```bash
-git clone git@github.com:odashi/small_parallel_enja.git
+git clone https://github.com/odashi/small_parallel_enja.git
 ```
 
 ## 辞書データ
