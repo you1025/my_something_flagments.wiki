@@ -487,5 +487,17 @@ PRD: they finally acknowledged it .
 JPN: 彼 は 水泳 が 得意 で は な かっ た 。
 ENG: he didn 't care for swimming .
 PRD: he was not good at swimming .
+
+JPN: 彼 は お 姉 さん に 劣 ら ず 親切 だ 。
+ENG: he is no less kind than his sister .
+PRD: he is not as kind as to have his sister .
+
+JPN: １０ 時 前 に 戻 ら な けれ ば な ら な い 。
+ENG: you must be back before ten .
+PRD: you must return to ten o 'clock .
+
+JPN: 成功 を 祈 る わ 。
+ENG: break a leg .
+PRD: i hope the success of success .
 ︙
 ```
