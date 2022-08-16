@@ -313,6 +313,7 @@ def save_losses(csv_path, scores):
 ## 訓練の実施
 
 ```python
+from torch.utils.data import DataLoader
 from torch.nn import CrossEntropyLoss
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import MultiStepLR
