@@ -425,6 +425,9 @@ _, ax = plt.subplots(figsize=(10, 5))
 pd.DataFrame(scores).set_index("epoch").plot(marker="o", ax=ax)
 ```
 
+![loss](https://user-images.githubusercontent.com/516362/184875927-6d3299aa-815f-422b-b91f-3b17476e8729.png)
+
+
 # 推論の実施
 
 ```python
@@ -460,4 +463,17 @@ with torch.no_grad():
         print("PRD:", " ".join([ en_id2word[id] for id in pred_sequence[:-1] ]))
 
         print()
+```
+
+それなりに良い感じの訳文が生成されている模様
+
+```
+JPN: 彼 ら は つい に それ が 真実 だ と 認め た 。
+ENG: they finally acknowledged it as true .
+PRD: they finally acknowledged it .
+
+JPN: 彼 は 水泳 が 得意 で は な かっ た 。
+ENG: he didn 't care for swimming .
+PRD: he was not good at swimming .
+︙
 ```
