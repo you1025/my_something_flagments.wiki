@@ -224,13 +224,25 @@ class MyAttentionNMT(Module):
 ```
 
 ```python
-net = MyAttentionNMT(
+MyAttentionNMT(
     # サイズはパディング用に +1 した値を指定する
     ja_vocab_size=len(ja_id2word)+1,
     en_vocab_size=len(en_id2word)+1,
     dropout=0.5,
     embedding_dim=200
 )
+#MyAttentionNMT(
+#  (ja_embedding): Embedding(4097, 200)
+#  (en_embedding): Embedding(4097, 200)
+#  (lstm_encoder): LSTM(200, 200, num_layers=2, batch_first=True, dropout=0.5)
+#  (lstm_decoder): LSTM(200, 200, num_layers=2, batch_first=True, dropout=0.5)
+#  (classifier): Sequential(
+#    (0): Linear(in_features=400, out_features=200, bias=True)
+#    (1): Tanh()
+#    (2): Dropout(p=0.5, inplace=False)
+#    (3): Linear(in_features=200, out_features=4097, bias=True)
+#  )
+#)
 ```
 
 # モデルの学習
