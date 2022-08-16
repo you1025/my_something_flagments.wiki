@@ -31,5 +31,5 @@
 
 * [[マルチタスク学習のサンプル]]
 * [[RNN(LSTM) による系列ラベル予測]]
-* [[RNN(LSTM) Attention による文章翻訳(日→英)]]
+* [[RNN(LSTM) with Attention による文章翻訳(日→英)]]
 * [[Attention 情報まとめ]]
