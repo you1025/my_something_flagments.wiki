@@ -418,6 +418,8 @@ torch.save(net.state_dict(), f"nmt_minibatch_with_attention_{epoch+1}.pth")
 ## ロスの推移を可視化
 
 ```python
+import matplotlib.pyplot as plt
+
 _, ax = plt.subplots(figsize=(10, 5))
 pd.DataFrame(scores).set_index("epoch").plot(marker="o", ax=ax)
 ```
