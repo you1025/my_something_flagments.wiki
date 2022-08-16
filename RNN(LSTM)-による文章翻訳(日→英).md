@@ -292,6 +292,8 @@ def calc_avg_loss(model, criterion, data_loader, device):
 エポック毎に算出した 学習/テスト それぞれのロスを csv として出力する
 
 ```python
+import csv
+
 def save_losses(csv_path, scores):
     header = scores.keys()
     rows = [
