@@ -7,15 +7,14 @@
 * [[RStan サンプル]]
 * [[RJAGS サンプル]]
 
-
 **Python**
 
 * [[FastAPI サンプル]]
 * [BigQuery 外部参照テーブルの作成](https://github.com/you1025/python_GCP/blob/main/notebooks/01.外部参照テーブルの作成.ipynb)
 * [[Google Spread Sheet]]
-* [[転移学習おためしコード]]
 * [[Kmeans を特徴量として予測モデルに組み込む]]
 * [[Scikit Learn の Pipeline 周りまとめ]]
+* [[射影変換サンプル]]
 
 ---
 
@@ -29,6 +28,7 @@
 
 ### 深層学習
 
+* [[転移学習おためしコード]]
 * [[マルチタスク学習のサンプル]]
 * [[RNN(LSTM) による系列ラベル予測]]
 * [[RNN(LSTM) with Attention による文章翻訳(日→英)]]
