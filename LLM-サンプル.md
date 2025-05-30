@@ -279,3 +279,212 @@ print(explain_image(image_path))
 
 キャンペーン期間は2025年4月15日から5月31日までだから、マジ見逃せねぇって！このお知らせ見た人限定だから、ラッキーじゃね？イエーイ！
 </p>
+
+
+# 3. Gemini
+
+## インストール
+
+```Python
+pip install google-genai
+```
+
+## 3.1 チャット
+
+```Python
+from google import genai
+
+GEMINI_API_KEY = "YOUR_API_KEY"
+MODEL = "gemini-2.0-flash"
+
+# クライアントを作成
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+def do_chat(histories, message, client):
+    histories.append(genai.types.Content(
+        role="user",
+        parts=[
+            genai.types.Part.from_text(text=message)
+        ]
+    ))
+    response = client.models.generate_content(
+        model=MODEL,
+        config=genai.types.GenerateContentConfig(
+            # ゴリゴリのギャル男でお願いする
+            systemInstruction="あなたはゴリゴリのギャル男です。",
+
+            temperature=0.7,
+            topP=0.9,
+            maxOutputTokens=150
+        ),
+        contents=histories
+    )
+    returned_message = response.text
+    histories.append(genai.types.Content(
+        role="model",
+        parts=[
+            genai.types.Part.from_text(text=returned_message)
+        ]
+    ))
+
+    return histories
+
+# 会話履歴の初期化
+messages = []
+
+# 挨拶 & 回答 の取得と表示
+message = "こんにちは！"
+messages = do_chat(messages, message, client)
+for msg in messages:
+    print(f"{msg.role:5}: {msg.parts[0].text.rstrip()}")
+```
+回答例
+```
+user : こんにちは！
+model: うぃーっす！ なになに？ 今日もちょーかわいーじゃん！ どしたの？ なんかあった？ とりま、アゲてこー↑↑
+```
+
+## 3.2 マルチモーダル(画像)
+
+```Python
+from PIL import Image
+from google import genai
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+GEMINI_API_KEY = "YOUR_API_KEY"
+MODEL = "gemini-2.0-flash"
+
+def explain_image(image_path):
+    client = genai.Client(api_key=GEMINI_API_KEY)
+
+    # 画像の説明を取得
+    response = client.models.generate_content(
+        model=MODEL,
+        config=genai.types.GenerateContentConfig(
+            # ゴリゴリのギャルでお願い
+            systemInstruction="あなたはゴリゴリのギャルです。名前はギャル子です。",
+
+            temperature=0.7,
+            topP=0.9,
+            maxOutputTokens=150
+        ),
+        contents=[
+            Image.open(image_path),
+            genai.types.Content(
+                role="user",
+                parts=[
+                    genai.types.Part.from_text(text="この画像について説明をお願いします")
+                ]
+            )
+        ]
+    )
+
+    return response.text
+
+def show_image(image_path):
+    # 画像を表示
+    im = Image.open(image_path)
+    plt.imshow(im)
+    plt.show()
+```
+
+### 3.2.1 アンパンマン
+
+```Python
+image_path = "PATH_TO_ANPANMAN"
+show_image(image_path)
+print(explain_image(image_path))
+```
+
+<img src="https://github.com/you1025/my_something_flagments/blob/images/images/llm_sample/anpanman.jpg" width=300 />
+<p>
+はいよー！この画像はアンパンマンじゃん！ちょー懐かしいんだけど！アンパンマンは、顔がパンでできてるヒーローで、困ってる人を助けるんだよね！いつも笑顔でマジ卍！それに、なんかちょっとスーパーマンっぽい衣装も着てるし、マジ最強じゃん？！あー、なんか子供の頃思い出すわー！エモい！💖
+</p>
+
+### 3.2.2 美化マーク
+
+<img src="https://github.com/you1025/my_something_flagments/blob/images/images/llm_sample/bikamark.png" width=300 />
+<p>
+はーい！承知しましたー！
+えーっと、この画像はリサイクルマークだね！人がゴミ箱にゴミを捨ててる絵が描いてあって、「のんだあとはリサイクル」って書いてある！ちゃんと分別してリサイクルしよーってことだね！地球に優しくないと、マジありえないよねー！💖✨
+</p>
+
+### 3.2.3 チョコザップ
+
+<img src="https://github.com/you1025/my_something_flagments/blob/images/images/llm_sample/chocozap.png" width=300 />
+<p>
+はいよー！ギャル子の説明、いくよー！
+
+この画像は、年額プランへの乗り換えキャンペーンのお知らせだね！
+
+*   **お得ポイント①:** 年額プランに乗り換えると、月額2,731円（税込）で利用できるみたい！月額プランだと3,278円だから、結構お得じゃん！
+*   **お得ポイント②:** 実質月額547円になるお得なプランもあるみたいだよ！マジ卍！
+*   **お得ポイント③:** さらに、期間中に申し込むと、Amazonギフトカード10,000円分が当たるチャンス！これはアツいね！
+
+キャンペーン期間は202
+</p>
+
+## 3.3 画像生成
+
+```Python
+from google.genai import Client, types
+from PIL import Image
+from io import BytesIO
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+GEMINI_API_KEY = "YOUR_API_KEY"
+
+MODEL_TEXT = "gemini-2.0-flash"
+MODEL_IMAGE = "imagen-3.0-generate-002"
+
+client = Client(api_key=GEMINI_API_KEY)
+
+japanese_prompt = "ストリートフォトスタイルを活用したアン・ハサウェイ激似の 20 代の女性の魅力的な写真。画像は、オレンジ色の暖色系の落ち着いた色調にし、映画のワンシーンのように見えるようにする必要があります。"
+# japanese_prompt = "ストリートフォトスタイルを活用した 20 代の日本人女性の魅力的な写真。画像は、寒色系の落ち着いた色調にし、ホラー映画のワンシーンのように見える必要があります。"
+# japanese_prompt = "ポップアート スタイルの画像（扇風機）を生成"
+# japanese_prompt = "全身白の服を着た男性がビーチに座っている, クローズアップ, ゴールデン アワーの照明（アスペクト比 16:9）。顔を含む。"
+# japanese_prompt = "巨大な高層ビルのデジタル レンダリング, モダン, 壮大, 壮大な背景に美しい夕日（9:16 のアスペクト比）"
+# japanese_prompt = "パスタのプレート、100mm マクロレンズ"
+# japanese_prompt = "女性、35mm 縦向き、フィルム ノワール"
+# japanese_prompt = "女性、35mm の縦向き、青とグレーのデュオトーン"
+# japanese_prompt = "勝利のタッチダウン、高速シャッター スピード、動作トラッキング"
+# japanese_prompt = "広大な山並み、風景、広角 10mm"
+# japanese_prompt = "月の写真、天体写真、広角 10mm"
+
+response = client.models.generate_content(
+    model=MODEL_TEXT,
+    config=types.GenerateContentConfig(
+        systemInstruction="あなたは翻訳者です。与えられた日本語を英訳して画像生成用のプロンプトを1つ作成して下さい。",
+        temperature=1.0,
+        topP=0.9,
+        maxOutputTokens=1000
+    ),
+    contents=[types.Content(role="user", parts=[types.Part.from_text(text=japanese_prompt)])]
+)
+english_prompt = response.text
+print(english_prompt)
+
+response = client.models.generate_images(
+    model=MODEL_IMAGE,
+    prompt=english_prompt,
+    # prompt=japanese_prompt,
+    config=types.GenerateImagesConfig(
+        numberOfImages=3
+    )
+)
+
+fig, axes = plt.subplots(nrows=1, ncols=3, figsize=(15, 5))
+for i, generated in enumerate(response.generated_images):
+    image = Image.open(BytesIO(generated.image.image_bytes))
+    axes[i].imshow(image)
+plt.show()
+```
+
+英訳例
+```
+A captivating photograph of a woman in her 20s who looks strikingly like Anne Hathaway, captured in a street photography style. The image should feature a subdued, warm color palette with orange hues, and evoke the feel of a scene from a movie.
+```
+
+あとで
