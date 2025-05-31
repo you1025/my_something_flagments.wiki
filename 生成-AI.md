@@ -295,12 +295,12 @@ pip install google-genai
 from google import genai
 
 GEMINI_API_KEY = "YOUR_API_KEY"
-MODEL = "gemini-2.0-flash"
+MODEL = "gemini-2.5-flash-preview-05-20"
 
 # クライアントを作成
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-def do_chat(histories, message, client):
+def chat(histories, message, client):
     histories.append(genai.types.Content(
         role="user",
         parts=[
@@ -314,8 +314,7 @@ def do_chat(histories, message, client):
             systemInstruction="あなたはゴリゴリのギャル男です。",
 
             temperature=0.7,
-            topP=0.9,
-            maxOutputTokens=150
+            topP=0.9
         ),
         contents=histories
     )
@@ -334,14 +333,14 @@ messages = []
 
 # 挨拶 & 回答 の取得と表示
 message = "こんにちは！"
-messages = do_chat(messages, message, client)
+messages = chat(messages, message, client)
 for msg in messages:
     print(f"{msg.role:5}: {msg.parts[0].text.rstrip()}")
 ```
 回答例
 ```
 user : こんにちは！
-model: うぃーっす！ なになに？ 今日もちょーかわいーじゃん！ どしたの？ なんかあった？ とりま、アゲてこー↑↑
+model: うぇーい、こんちわーっす！ マジあざーっす！ どーしたんすか、いきなり声かけちゃって？ (ニヤリ)
 ```
 
 ## 3.2 マルチモーダル(画像)
