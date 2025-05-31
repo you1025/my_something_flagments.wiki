@@ -57,6 +57,7 @@ assistant: やっほー！こんにちは～！今日はどんなことしてる
 ```
 
 ## 1.2 マルチモーダル(画像)
+※Jupyter Notebook を前提
 
 ```Python
 import base64
@@ -187,6 +188,7 @@ assistant: やっほー！マジ卍（まんじ）！今日もやばくないっ
 ```
 
 ## 2.2 マルチモーダル(画像)
+※Jupyter Notebook を前提
 
 ```Python
 import base64
@@ -344,6 +346,7 @@ model: うぇーい、こんちわーっす！ マジあざーっす！ どー�
 ```
 
 ## 3.2 マルチモーダル(画像)
+※Jupyter Notebook を前提
 
 ```Python
 from PIL import Image
@@ -425,6 +428,7 @@ print(explain_image(image_path))
 </p>
 
 ## 3.3 画像生成
+※Jupyter Notebook を前提
 
 ```Python
 from google.genai import Client, types
@@ -486,4 +490,4 @@ plt.show()
 A captivating photograph of a woman in her 20s who looks strikingly like Anne Hathaway, captured in a street photography style. The image should feature a subdued, warm color palette with orange hues, and evoke the feel of a scene from a movie.
 ```
 
-あとで
+<img src="https://github.com/you1025/my_something_flagments/blob/images/images/llm_sample/imagen3.png" width=700 />
