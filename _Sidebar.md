@@ -19,7 +19,7 @@
 
 **Ruby**
 
-* [[ActiveRecord]]
+* [[Rails 外で ActiveRecord]]
 
 ---
 
