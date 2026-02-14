@@ -1,13 +1,13 @@
 [[Home]]
 ---
 
-**R**
+### R
 
 * [[CmdStanR サンプル]]
 * [[RStan サンプル]]
 * [[RJAGS サンプル]]
 
-**Python**
+### Python
 
 * [[FastAPI サンプル]]
 * [BigQuery 外部参照テーブルの作成](https://github.com/you1025/python_GCP/blob/main/notebooks/01.外部参照テーブルの作成.ipynb)
@@ -17,7 +17,7 @@
 * [[射影変換サンプル]]
 * [[生成 AI]]
 
-**Ruby**
+### Ruby
 
 * [[Rails 外で ActiveRecord]]
 
@@ -43,3 +43,7 @@
 * [[RNN(LSTM) による系列ラベル予測]]
 * [[RNN(LSTM) with Attention による文章翻訳(日→英)]]
 * [[Attention 情報まとめ]]
+
+### LLM
+
+* [[プロンプト例]]
