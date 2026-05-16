@@ -188,7 +188,7 @@ $ gcloud pubsub subscriptions pull shima-test-subscription --auto-ack
 
 ### 3.1. 前提
 
-* Cloud Run のサービスが `ENDPOINT: https://shimatest-<PROJECT-NO>.asia-northeast1.run.app` で動いている
+* Cloud Run のサービスが URL `https://shimatest-<PROJECT-NO>.asia-northeast1.run.app` で動いている
 
 ### 3.2. サービスアカウントの作成
 
@@ -234,7 +234,7 @@ $ gcloud run services add-iam-policy-binding shimatest \
 
 ### 3.3. サブスクリプションの作成
 
-呼び出し対象となるサービスのエンドポイントと、起動元となるサービスアカウントを指定する
+呼び出し対象となるサービスのエンドポイントと、前段で作成したサービスアカウントを指定する
 
 * サブスクリプション名: `shima-test-invoke-subscription`
 * 対象トピック名: `shima-test-topic`
@@ -242,7 +242,7 @@ $ gcloud run services add-iam-policy-binding shimatest \
 ```shell
 $ gcloud pubsub subscriptions create shima-test-invoke-subscription \
 --topic shima-test-topic \
---push-endpoint https://shimatest-<PROJECT-NO>.asia-northeast1.run.app \
+--push-endpoint <SERVICE-URL> \
 --push-auth-service-account cloud-run-invoker-sa@<PROJECT-ID>.iam.gserviceaccount.com
 
 # Created subscription [projects/shimatest-307020/subscriptions/shima-test-invoke-subscription].
@@ -253,3 +253,10 @@ $ gcloud pubsub subscriptions create shima-test-invoke-subscription \
 ```shell
 $ gcloud scheduler jobs run shima-test-scheduler-job --location asia-northeast1
 ```
+
+Cloud Run のログなどを確認し、サービスが起動される事を確認する
+
+## 4. 参考
+
+* [Cloud Schedulerを使用して、定期的にPub/Subトピックにメッセージを送信する仕組みを構築する](https://dev.classmethod.jp/articles/cloud-scheduler-pub-sub/)
+* [Cloud Run で Pub/Sub を使用するチュートリアル](https://docs.cloud.google.com/run/docs/tutorials/pubsub?hl=ja)
