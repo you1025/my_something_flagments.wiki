@@ -189,6 +189,7 @@ $ gcloud pubsub subscriptions pull shima-test-subscription --auto-ack
 ### 3.1. 前提
 
 * Cloud Run のサービスが URL `https://shimatest-<PROJECT-NO>.asia-northeast1.run.app` で動いている
+  * 例) [Cloud Run での API 作成例](https://github.com/you1025/my_something_flagments/wiki/FastAPI-%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB#cloud-run-%E3%81%A7%E3%81%AE-api-%E4%BD%9C%E6%88%90%E4%BE%8B)
 
 ### 3.2. サービスアカウントの作成
 
@@ -260,3 +261,4 @@ Cloud Run のログなどを確認し、サービスが起動される事を確�
 
 * [Cloud Schedulerを使用して、定期的にPub/Subトピックにメッセージを送信する仕組みを構築する](https://dev.classmethod.jp/articles/cloud-scheduler-pub-sub/)
 * [Cloud Run で Pub/Sub を使用するチュートリアル](https://docs.cloud.google.com/run/docs/tutorials/pubsub?hl=ja)
+* [Cloud Run での API 作成例](https://github.com/you1025/my_something_flagments/wiki/FastAPI-%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB#cloud-run-%E3%81%A7%E3%81%AE-api-%E4%BD%9C%E6%88%90%E4%BE%8B)
