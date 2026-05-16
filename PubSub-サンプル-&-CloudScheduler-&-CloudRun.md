@@ -1,7 +1,8 @@
 ## 概要
 
-1. `PubSub 設定`
-2. `Cloud Scheduler による PubSub 発行`
+1. PubSub 設定
+2. Cloud Scheduler による PubSub 発行
+3. PubSub 経由での Cloud Run 呼び出し
 
 ## 1. PubSub による送受信
 
@@ -178,4 +179,77 @@ $ gcloud pubsub subscriptions pull shima-test-subscription --auto-ack
 # ├────────────────────────┼───────────────────┼──────────────┼────────────┼──────────────────┼────────────┤
 # │ Hello, Cloud Scheduler │ xxxx941754171xxxx │              │            │                  │ SUCCESS    │
 # └────────────────────────┴───────────────────┴──────────────┴────────────┴──────────────────┴────────────┘
+```
+
+## 3. Cloud Run の呼び出し
+
+1. Cloud Run を呼び出すためのサービスアカウントを作成
+2. メッセージ送信
+
+### 3.1. 前提
+
+* Cloud Run のサービスが `ENDPOINT: https://shimatest-<PROJECT-NO>.asia-northeast1.run.app` で動いている
+
+### 3.2. サービスアカウントの作成
+
+Cloud Run を呼び出すためのサービスアカウントを作成
+
+#### 3.2.1. 作成
+
+```shell
+$ gcloud iam service-accounts create cloud-run-invoker-sa --display-name "Cloud Run 起動用"
+# Created service account [cloud-run-invoker-sa].
+```
+
+#### 3.2.2. サービスアカウントの一覧を確認
+
+```shell
+$ gcloud iam service-accounts list
+
+# DISPLAY NAME                        EMAIL                                                          DISABLED
+# Cloud Run 起動用                     cloud-run-invoker-sa@shimatest-307020.iam.gserviceaccount.com  False
+# Scheduler〜PubSub 用サービスアカウント  scheduler-pubsub-sa@shimatest-307020.iam.gserviceaccount.com   False
+```
+
+#### 3.2.3. 権限の付与
+
+Cloud Run の対象サービスを指定してサービスアカウント `cloud-run-invoker-sa` に権限 `roles/run.invoker` を付与する
+
+* Cloud Run サービス名: `shimatest`
+
+```shell
+$ gcloud run services add-iam-policy-binding shimatest \
+--member serviceAccount:cloud-run-invoker-sa@<PROJECT-ID>.iam.gserviceaccount.com \
+--role roles/run.invoker
+
+# Updated IAM policy for service [shimatest].
+# bindings:
+# - members:
+#   - allUsers
+#   - serviceAccount:cloud-run-invoker-sa@<PROJECT-ID>.iam.gserviceaccount.com
+#   role: roles/run.invoker
+# etag: BwZR6WJuMyk=
+# version: 1
+```
+
+### 3.3. サブスクリプションの作成
+
+呼び出し対象となるサービスのエンドポイントと、起動元となるサービスアカウントを指定する
+
+* サブスクリプション名: `shima-test-invoke-subscription`
+* 対象トピック名: `shima-test-topic`
+
+```shell
+$ gcloud pubsub subscriptions create shima-test-invoke-subscription \
+--topic shima-test-topic \
+--push-endpoint https://shimatest-<PROJECT-NO>.asia-northeast1.run.app \
+--push-auth-service-account cloud-run-invoker-sa@<PROJECT-ID>.iam.gserviceaccount.com
+
+# Created subscription [projects/shimatest-307020/subscriptions/shima-test-invoke-subscription].
+```
+
+### 3.4. ジョブの起動
+
+```shell
+$ gcloud scheduler jobs run shima-test-scheduler-job --location asia-northeast1
 ```
