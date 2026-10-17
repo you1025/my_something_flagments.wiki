@@ -6,6 +6,7 @@
 * [[CmdStanR サンプル]]
 * [[RStan サンプル]]
 * [[RJAGS サンプル]]
+* [[tidymodels サンプル]]
 
 ### Python
 
