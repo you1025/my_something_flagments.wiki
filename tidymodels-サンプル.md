@@ -252,3 +252,7 @@ workflowsets::extract_workflow_set_result(
   # metric の平均で比較して最適なパラメータを選択
   tune::select_best(metric = "mn_log_loss")
 ```
+
+# 参考
+
+- [Rユーザのためのtidymodels[実践]入門](https://gihyo.jp/book/2023/978-4-297-13236-1)
