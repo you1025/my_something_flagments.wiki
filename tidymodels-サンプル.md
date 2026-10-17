@@ -34,7 +34,7 @@ cv_folds <- rsample::training(data_split) %>%
 - 学習アルゴリズム(モデル)
 - ハイパーパラメータ
 
-## 複数モデル式
+## モデル式
 
 ### 複数モデル式の定義
 
@@ -79,7 +79,7 @@ workflowsets::rank_results(
   )
 ```
 
-## 複数レシピ(recipe)
+## レシピ(recipe)
 
 ### 複数レシピの定義
 
@@ -127,7 +127,7 @@ workflowsets::rank_results(
   )
 ```
 
-## 複数アルゴリズム(モデル)
+## アルゴリズム(モデル)
 
 ### 複数モデルの作成
 
@@ -175,7 +175,7 @@ workflowsets::rank_results(
   )
 ```
 
-## 複数ハイパーパラメータ
+## ハイパーパラメータ
 
 ### 複数ハイパーパラメータの生成
 
